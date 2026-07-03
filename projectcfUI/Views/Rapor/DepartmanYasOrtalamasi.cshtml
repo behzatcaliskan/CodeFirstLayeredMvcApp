@@ -1,0 +1,50 @@
+﻿@model IEnumerable<projectcf.Model.viewModel.NormalPersonelViewModel>
+
+@{
+    ViewData["Title"] = "Normal Personel Raporu";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h1 class="mt-4">Normal Sorgu - Personel Listesi</h1>
+
+<ol class="breadcrumb mb-4">
+    <h1 class="mt-4">Genel Personel Listesi</h1>
+</ol>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <i class="fas fa-list me-1"></i>
+        Personel Bilgileri
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Personel No</th>
+                    <th>Ad Soyad</th>
+                    <th>Yaş</th>
+                    <th>Meslek</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.PersonelNo</td>
+                        <td>@item.AdSoyad</td>
+                        <td>@item.Yas</td>
+                        <td>@item.Meslek</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <a href="/Rapor/Index" class="btn btn-secondary">
+            Raporlara Geri Dön
+        </a>
+
+    </div>
+</div>

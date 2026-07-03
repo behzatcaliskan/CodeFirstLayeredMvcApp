@@ -1,0 +1,69 @@
+﻿@{
+    ViewData["Title"] = "Raporlama";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h1 class="mt-4">Raporlama</h1>
+
+<ol class="breadcrumb mb-4">
+    <li class="breadcrumb-item active">Personel ve Departman Raporları</li>
+</ol>
+
+<div class="row">
+
+    <div class="col-xl-4 col-md-6">
+        <div class="card bg-primary text-white mb-4">
+            <div class="card-body">
+                Toplam Personel: @ViewBag.ToplamPersonel
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-4 col-md-6">
+        <div class="card bg-success text-white mb-4">
+            <div class="card-body">
+                Toplam Departman: @ViewBag.ToplamDepartman
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-4 col-md-6">
+        <div class="card bg-warning text-white mb-4">
+            <div class="card-body">
+                Toplam Çalışan Sayısı: @ViewBag.ToplamCalisanSayisi
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <i class="fas fa-chart-bar me-1"></i>
+        Rapor Listesi
+    </div>
+
+    <div class="card-body">
+
+        <a href="/Rapor/PersonelDepartmanRaporu" class="btn btn-primary mb-2">
+            Personel Departman Raporu
+        </a>
+
+        <a href="/Rapor/DepartmanPersonelSayisi" class="btn btn-success mb-2">
+            Departman Personel Sayısı Raporu
+        </a>
+
+        <a href="/Rapor/OtuzYasUstuPersoneller" class="btn btn-warning mb-2">
+            30 Yaş Üstü Personel Raporu
+        </a>
+
+        <a href="/Rapor/MeslekRaporu" class="btn btn-danger mb-2">
+            Meslek Bazlı Personel Raporu
+        </a>
+
+        <a href="/Rapor/DepartmanYasOrtalamasi" class="btn btn-dark mb-2">
+            Genel Personel Listesi
+        </a>
+
+    </div>
+</div>

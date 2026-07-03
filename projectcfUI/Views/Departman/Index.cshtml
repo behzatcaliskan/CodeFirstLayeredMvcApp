@@ -1,0 +1,46 @@
+﻿@model IEnumerable<projectcf.Model.Departman>
+
+@{
+    ViewData["Title"] = "Departman Listesi";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h1 class="mt-4">Departman Listesi</h1>
+
+<ol class="breadcrumb mb-4">
+    <li class="breadcrumb-item active">Departmanlar</li>
+</ol>
+
+<p>
+    <a href="/Departman/Create" class="btn btn-primary">
+        Yeni Departman Ekle
+    </a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Departman No</th>
+            <th>Departman Adı</th>
+            <th>Çalışan Sayısı</th>
+            <th>Açıklama</th>
+            <th>İşlemler</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.DepartmanNo</td>
+                <td>@item.DepartmanAdi</td>
+                <td>@item.CalisanSayisi</td>
+                <td>@item.Aciklama</td>
+                <td>
+                    <a href="/Departman/Edit/@item.DepartmanNo" class="btn btn-warning btn-sm">Güncelle</a>
+                    <a href="/Departman/Delete/@item.DepartmanNo" class="btn btn-danger btn-sm">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

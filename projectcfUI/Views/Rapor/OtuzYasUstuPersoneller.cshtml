@@ -1,0 +1,50 @@
+﻿@model IEnumerable<projectcf.Model.viewModel.OtuzYasUstuPersonelViewModel>
+
+@{
+    ViewData["Title"] = "30 Yaş Üstü Personeller";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h1 class="mt-4">30 Yaş Üstü Personeller</h1>
+
+<ol class="breadcrumb mb-4">
+    <li class="breadcrumb-item active">Yaş Kriterine Göre Personel Listesi</li>
+</ol>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <i class="fas fa-users me-1"></i>
+        30 Yaş ve Üstü Personel Listesi
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Ad Soyad</th>
+                    <th>Yaş</th>
+                    <th>Meslek</th>
+                    <th>Departman</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.AdSoyad</td>
+                        <td>@item.Yas</td>
+                        <td>@item.Meslek</td>
+                        <td>@item.DepartmanAdi</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <a href="/Rapor/Index" class="btn btn-secondary">
+            Raporlara Geri Dön
+        </a>
+
+    </div>
+</div>

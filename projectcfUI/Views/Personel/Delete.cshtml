@@ -1,0 +1,48 @@
+﻿@model projectcf.Model.Personel
+
+@{
+    ViewData["Title"] = "Personel Sil";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Personel Sil</h2>
+
+<div class="alert alert-danger">
+    Bu personeli silmek istediğine emin misin?
+</div>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Personel No</th>
+        <td>@Model.PersonelNo</td>
+    </tr>
+
+    <tr>
+        <th>Ad Soyad</th>
+        <td>@Model.AdSoyad</td>
+    </tr>
+
+    <tr>
+        <th>Yaş</th>
+        <td>@Model.Yas</td>
+    </tr>
+
+    <tr>
+        <th>Meslek</th>
+        <td>@Model.Meslek</td>
+    </tr>
+
+    <tr>
+        <th>Departman No</th>
+        <td>@Model.DepartmanNo</td>
+    </tr>
+</table>
+
+<form asp-action="Delete" method="post">
+
+    <input type="hidden" asp-for="PersonelNo" />
+
+    <button type="submit" class="btn btn-danger">Sil</button>
+    <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+
+</form>

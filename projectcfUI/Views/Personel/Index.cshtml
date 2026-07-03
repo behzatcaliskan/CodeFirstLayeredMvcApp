@@ -1,0 +1,41 @@
+﻿@model IEnumerable<projectcf.Model.Personel>
+
+@{
+    ViewData["Title"] = "Personel Listesi";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h1>Personel Listesi</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Yeni Personel Ekle</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Ad Soyad</th>
+            <th>Yaş</th>
+            <th>Meslek</th>
+            <th>Departman No</th>
+            <th>İşlemler</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.AdSoyad</td>
+                <td>@item.Yas</td>
+                <td>@item.Meslek</td>
+                <td>@item.DepartmanNo</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.PersonelNo">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@item.PersonelNo">Details</a> |
+                    <a asp-action="Delete" asp-route-id="@item.PersonelNo">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,46 @@
+﻿@model IEnumerable<projectcf.Model.viewModel.MeslekRaporViewModel>
+
+@{
+    ViewData["Title"] = "Meslek Raporu";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h1 class="mt-4">Meslek Raporu</h1>
+
+<ol class="breadcrumb mb-4">
+    <h1 class="mt-4">Meslek Bazlı Personel Raporu</h1>
+</ol>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <i class="fas fa-chart-bar me-1"></i>
+        Mesleklere Göre Personel Sayısı
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Meslek</th>
+                    <th>Personel Sayısı</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Meslek</td>
+                        <td>@item.PersonelSayisi</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <a href="/Rapor/Index" class="btn btn-secondary">
+            Raporlara Geri Dön
+        </a>
+
+    </div>
+</div>

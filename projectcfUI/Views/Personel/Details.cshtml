@@ -1,0 +1,38 @@
+﻿@model projectcf.Model.Personel
+
+@{
+    ViewData["Title"] = "Personel Detay";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Personel Detay</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Personel No</th>
+        <td>@Model.PersonelNo</td>
+    </tr>
+
+    <tr>
+        <th>Ad Soyad</th>
+        <td>@Model.AdSoyad</td>
+    </tr>
+
+    <tr>
+        <th>Yaş</th>
+        <td>@Model.Yas</td>
+    </tr>
+
+    <tr>
+        <th>Meslek</th>
+        <td>@Model.Meslek</td>
+    </tr>
+
+    <tr>
+        <th>Departman No</th>
+        <td>@Model.DepartmanNo</td>
+    </tr>
+</table>
+
+<a asp-action="Edit" asp-route-id="@Model.PersonelNo" class="btn btn-warning">Düzenle</a>
+<a asp-action="Index" class="btn btn-secondary">Geri Dön</a>

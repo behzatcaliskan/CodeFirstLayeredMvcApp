@@ -1,0 +1,36 @@
+﻿@model projectcf.Model.Departman
+
+@{
+    ViewData["Title"] = "Departman Sil";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h1 class="mt-4">Departman Sil</h1>
+
+<div class="alert alert-danger">
+    Bu departmanı silmek istediğine emin misin?
+</div>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Departman No</th>
+        <td>@Model.DepartmanNo</td>
+    </tr>
+    <tr>
+        <th>Departman Adı</th>
+        <td>@Model.DepartmanAdi</td>
+    </tr>
+    <tr>
+        <th>Çalışan Sayısı</th>
+        <td>@Model.CalisanSayisi</td>
+    </tr>
+    <tr>
+        <th>Açıklama</th>
+        <td>@Model.Aciklama</td>
+    </tr>
+</table>
+
+<form method="post" action="/Departman/DeleteConfirmed/@Model.DepartmanNo">
+    <button type="submit" class="btn btn-danger">Evet, Sil</button>
+    <a href="/Departman/Index" class="btn btn-secondary">Vazgeç</a>
+</form>

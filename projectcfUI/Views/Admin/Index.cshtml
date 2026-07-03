@@ -1,0 +1,135 @@
+﻿@{
+    ViewData["Title"] = "Yönetim Paneli";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h1 class="mt-4">Yönetim Paneli</h1>
+
+<ol class="breadcrumb mb-4">
+    <li class="breadcrumb-item active">Dashboard</li>
+</ol>
+
+<div class="row">
+
+    <div class="col-xl-3 col-md-6">
+        <div class="card bg-primary text-white mb-4">
+            <div class="card-body">
+                Personel Sayısı: @ViewBag.PersonelSayisi
+            </div>
+
+            <div class="card-footer d-flex align-items-center justify-content-between">
+                <a class="small text-white stretched-link" href="/Personel/Index">
+                    Personelleri Gör
+                </a>
+                <div class="small text-white">
+                    <i class="fas fa-angle-right"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="card bg-success text-white mb-4">
+            <div class="card-body">
+                Departman Sayısı: @ViewBag.DepartmanSayisi
+            </div>
+
+            <div class="card-footer d-flex align-items-center justify-content-between">
+                <a class="small text-white stretched-link" href="/Departman/Index">
+                    Departmanları Gör
+                </a>
+                <div class="small text-white">
+                    <i class="fas fa-angle-right"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="card bg-warning text-white mb-4">
+            <div class="card-body">
+                Raporlama
+            </div>
+
+            <div class="card-footer d-flex align-items-center justify-content-between">
+                <a class="small text-white stretched-link" href="/Rapor/Index">
+                    Raporları Gör
+                </a>
+                <div class="small text-white">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="card bg-danger text-white mb-4">
+            <div class="card-body">
+                Toplam Çalışan Sayısı: @ViewBag.ToplamCalisanSayisi
+            </div>
+
+            <div class="card-footer d-flex align-items-center justify-content-between">
+                <a class="small text-white stretched-link" href="/Departman/Index">
+                    Departmanları Gör
+                </a>
+                <div class="small text-white">
+                    <i class="fas fa-angle-right"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div class="col-xl-8">
+        <div class="card mb-4">
+            <div class="card-header">
+                <i class="fas fa-info-circle me-1"></i>
+                Panel Bilgilendirme
+            </div>
+
+            <div class="card-body">
+                <p>
+                    Bu yönetim paneli üzerinden personel kayıtları, departman bilgileri ve raporlama ekranları yönetilebilir.
+                    Sol menüde yer alan bağlantılar kullanılarak ilgili işlemlere hızlıca erişim sağlanır.
+                </p>
+
+                <ul class="mb-0">
+                    <li>Personel ekranından personel listeleme, ekleme, güncelleme ve silme işlemleri yapılabilir.</li>
+                    <li>Departman ekranından departman bilgileri yönetilebilir.</li>
+                    <li>Raporlama ekranından personel ve departman verilerine ait özet raporlar görüntülenebilir.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-4">
+        <div class="card mb-4 border-primary">
+            <div class="card-header bg-primary text-white">
+                <i class="fas fa-bolt me-1"></i>
+                Hızlı İşlemler
+            </div>
+
+            <div class="card-body">
+
+                <div class="d-grid gap-2">
+                    <a href="/Personel/Index" class="btn btn-outline-primary">
+                        Personel Listesine Git
+                    </a>
+
+                    <a href="/Departman/Index" class="btn btn-outline-success">
+                        Departman Listesine Git
+                    </a>
+
+                    <a href="/Rapor/Index" class="btn btn-outline-warning">
+                        Raporlama Ekranına Git
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>

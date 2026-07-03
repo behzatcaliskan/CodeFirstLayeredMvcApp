@@ -1,0 +1,32 @@
+﻿@model projectcf.Model.Departman
+
+@{
+    ViewData["Title"] = "Departman Güncelle";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h1 class="mt-4">Departman Güncelle</h1>
+
+<form method="post" action="/Departman/Edit">
+
+    <input type="hidden" asp-for="DepartmanNo" />
+
+    <div class="mb-3">
+        <label>Departman Adı</label>
+        <input asp-for="DepartmanAdi" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Çalışan Sayısı</label>
+        <input asp-for="CalisanSayisi" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Açıklama</label>
+        <textarea asp-for="Aciklama" class="form-control"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success">Güncelle</button>
+    <a href="/Departman/Index" class="btn btn-secondary">Geri Dön</a>
+
+</form>

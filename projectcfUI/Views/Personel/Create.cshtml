@@ -1,0 +1,35 @@
+﻿@model projectcf.Model.Personel
+
+@{
+    ViewData["Title"] = "Yeni Personel Ekle";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Yeni Personel Ekle</h2>
+
+<form asp-action="Create" method="post">
+
+    <div class="form-group mb-3">
+        <label>Ad Soyad</label>
+        <input asp-for="AdSoyad" class="form-control" />
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Yaş</label>
+        <input asp-for="Yas" class="form-control" />
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Meslek</label>
+        <input asp-for="Meslek" class="form-control" />
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Departman No</label>
+        <input asp-for="DepartmanNo" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Kaydet</button>
+    <a asp-action="Index" class="btn btn-secondary">Geri Dön</a>
+
+</form>
